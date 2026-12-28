@@ -44,7 +44,7 @@ function say(t,s=1,device=false){
  u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))msg('기기의 영어 음성 설정을 확인하세요.')}
  speechSynthesis.speak(u)
 }
-function page(n,skip=false){sceneState='';
+function page(n,skip=false){sceneState='';if(i===12)i=0;
  session++;stopSound();recognition?.abort();recognition=null;window.scrollTo(0,0);if(rec?.state==='recording')rec.stop();msg('')
  n=n||1;switchTo(n)
  $('nav').innerHTML=['실전 대화','질문 연습','복습','설정','시험 대비'].map((x,j)=>btn(x,'page('+(j+1)+')',j+1===n?'on':'')).join('')
@@ -202,7 +202,7 @@ async function respond(){
  if(!t||busy)return
  stopSound()
  if(!box.checked&&sceneState==='ai'){
-  if(historyAI.length>=3)return note('예문을 모두 연습했습니다. 대화로 돌아가서 다시 시작하거나 AI를 켜세요.')
+  if(historyAI.length*2>=currentTheme().turns.length)return note('예문을 모두 연습했습니다. 대화로 돌아가서 다시 시작하거나 AI를 켜세요.')
   if(!ready&&!await prepPair()||id!==session)return
   const idx=historyAI.length*2+1
   historyAI.push(t);turn(t,textAt(idx));x.value='';note(currentTheme().turns[idx][2]);return
@@ -230,7 +230,7 @@ async function respond(){
 }
 
 </script>
-<script src="curriculum.js"></script><script src="studio.js?v=2"></script><script src="themes.js"></script><script src="conversation.js"></script>
+<script src="curriculum.js"></script><script src="studio.js?v=2"></script><script src="themes.js?v=4"></script><script src="conversation.js?v=4"></script>
 <script>
 const route=new URLSearchParams(location.search)
 mode=Math.max(0,modes.indexOf(route.get('type')))
