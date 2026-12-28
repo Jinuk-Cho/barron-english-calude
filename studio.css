@@ -1,0 +1,19 @@
+.types,.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.types button{font-weight:700;padding:12px 4px}
+.phases{margin:10px 0 18px;border-bottom:1px solid #cddade}
+.phases button{background:transparent;font-size:14px;font-weight:600;border:0;border-radius:0;padding:12px 0;color:#486372}
+.phases .current{color:#126654;box-shadow:inset 0 -3px #126654}
+.question .zh{font-size:clamp(20px,2.5vw,26px);margin-top:8px}
+.chunk{border-top:1px solid #deeaeb;margin:22px 0;padding-top:16px}
+.chunk b{font-size:14px;color:#106452}
+.passage{margin:6px 0 10px;font-size:20px;line-height:1.85;word-break:normal}
+.passage .phrase{display:inline;font:inherit;background:transparent;color:#173948;text-align:left;padding:0;border:none;border-radius:3px}
+.passage .phrase:hover,.passage .speaking{background:#d6f3e5;color:#125642}
+.py{color:#366688;line-height:1.65;word-break:normal;margin:6px 0}
+.meaning{line-height:1.8;margin:6px 0 0}
+.nums button{padding:8px 13px}
+#task summary{font-weight:600}
+#task{scroll-margin-top:14px}
+#task .zh{font-size:clamp(21px,2.6vw,28px)}
+#status:not(:empty){position:sticky;bottom:10px;border:1px solid #d1e3dc;background:white;padding:12px;border-radius:12px}
+@media(max-width:590px){.types button{font-size:13px;padding:12px 1px}.phases{grid-template-columns:1fr 1fr;gap:3px}.phases button{font-size:13px;padding:9px 1px}.passage{font-size:18px}.types{gap:4px}.nums{gap:5px}.nums button{padding:8px 10px}.py{font-size:15px}.question p{margin-bottom:4px}.actions{margin-top:16px}.question .zh{line-height:1.55}}
