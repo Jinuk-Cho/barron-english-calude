@@ -1,0 +1,26 @@
+.themeList,.words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.themeItem{display:flex;align-items:center;text-align:left;padding:20px 16px;gap:6px;border-radius:16px}
+.themeItem b{font-size:17px}.themeItem em{font-style:normal;margin-left:auto;color:#126654}
+.themeItem small,.words small{display:block;color:#566f78;font-size:14px;margin:4px 0 0}
+.sceneTitle{margin:24px 0 8px}.consoleBar{position:sticky;z-index:5;top:0;display:flex;gap:8px;flex-wrap:wrap;background:#f6f8f9f5;padding:12px 0}
+#roleTip:not(:empty){display:block;background:#fff4da;padding:10px;color:#634600}
+.dialogLines{display:flex;flex-direction:column;gap:14px;margin:16px auto 26px}
+.bubble{width:84%;margin:0;padding:20px 24px;border-radius:21px 21px 21px 4px;scroll-margin-top:100px}
+.bubble.mine{align-self:flex-end;background:#e0f2eb;border-radius:21px 21px 4px 21px;border-color:#c8e7dc}
+.bubble .row b{font-size:14px;color:#32606b}
+.bubble .native{font:600 clamp(19px,2.3vw,24px)/1.55 system-ui;word-break:normal;margin:10px 0 6px}
+.bubble .translation{margin-bottom:0}.bubble .actions{margin-top:12px}
+.bubble button,.cite{font-size:13px;padding:8px 12px;border-radius:10px}
+.continuation button{margin-top:12px}
+.speaking{outline:2px solid #158369;outline-offset:2px}
+.insight{background:#193b4b;color:#fff;line-height:1.8}
+#explain h2{font-size:20px;margin:0 0 12px}
+.words>div{border-top:1px solid #e3eaea;padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:4px 6px;align-items:center}
+.words>div>*{grid-column:1}.words span{color:#516871;font-size:15px}
+.words .cite{grid-column:2;grid-row:1 / span 3}
+.point{padding:14px 0;border-top:1px solid #e3eaea}
+.point b,.words b{font-size:18px;word-break:normal}
+.point p{margin:8px 0 0}.cite{color:#126654}
+#selector{max-width:100%}
+@media(max-width:700px){.themeList,.words{grid-template-columns:1fr;gap:6px}.themeItem{padding:13px}.bubble{width:95%;padding:14px 16px}.consoleBar{gap:4px}.consoleBar button,.consoleBar select{padding:10px 7px;font-size:13px}.consoleBar select{max-width:75px}.sceneTitle{font-size:22px}.point .row{gap:6px}.words .cite{padding:8px}nav button{font-size:13px;padding:10px 6px;white-space:nowrap}nav{gap:0}}
+@media(max-width:370px){.consoleBar{display:grid;grid-template-columns:1fr 1fr}.consoleBar select{max-width:none}.consoleBar button,.consoleBar select{min-height:39px}.bubble button{min-height:40px}}

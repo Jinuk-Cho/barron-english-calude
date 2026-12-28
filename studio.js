@@ -45,7 +45,7 @@ function card(j){
 }
 function home(filter=0){
  const list=[...new Set([...order(),...titles.map((_,j)=>j)])].filter(j=>!filter||life(j)===(filter===2))
- area.innerHTML='<div class=row><h1>수업 선택</h1><small>완료 '+titles.filter((_,j)=>marks(j).length===4).length+' / 12</small></div><p>장문 답변부터 시작해 과거 경험, 돌발 질문, 문제 해결까지 연습합니다.</p><div class=filters>'+['전체','업무','일상'].map((t,j)=>btn(t,'home('+j+')',j===filter?'on':'')).join('')+'</div><div class=units>'+list.map(card).join('')+'</div>'
+ area.innerHTML='<div class=row><h1>OPIc 시험 대비</h1><small>완료 '+titles.filter((_,j)=>marks(j).length===4).length+' / 12</small></div><p>장문 답변부터 시작해 과거 경험, 돌발 질문, 문제 해결까지 연습합니다.</p><div class=filters>'+['전체','업무','일상'].map((t,j)=>btn(t,'home('+j+')',j===filter?'on':'')).join('')+'</div><div class=units>'+list.map(card).join('')+'</div>'
 }
 function review(){
  const ids=titles.map((_,j)=>j).filter(j=>marks(j).length||state.done.includes(j))
@@ -77,7 +77,7 @@ async function loadSound(){
  }
 }
 function stopSequence(){
- queueToken++;document.querySelectorAll('.speaking').forEach(el=>el.classList.remove('speaking'))
+ queueToken++;document.querySelectorAll(".continuation").forEach(el=>el.replaceChildren());document.querySelectorAll('.speaking').forEach(el=>el.classList.remove('speaking'))
 }
 async function runTrack(start,end=start,speed=rate,repeat=1){
  if(rec?.state==='recording')return msg('녹음을 먼저 종료해 주세요.')
@@ -132,9 +132,9 @@ function exam(){
  return '<article class=warm><b>질문을 듣고 대본 없이 '+actions[mode]+' 보세요.</b><div class=actions>'+btn('▶ 질문 듣기','runTrack(0)','primary')+btn('다시 천천히','runTrack(0,0,.8)')+btn('정지','stopSound()')+'</div><details class=notes><summary>질문 보기</summary>'+esc(textAt(0))+py(activeRows[0])+'<p>'+esc(activeRows[0][3])+'</p></details></article><article><b>내 답변</b>'+mic(-1)+'<h2>녹음 후 점검</h2>'+checks[mode].map(x=>'<label><input type=checkbox> '+x+'</label>').join('')+'<details class=notes><summary>모범 답변과 비교</summary>'+control()+'<p lang="'+locale+'">'+activeRows.slice(1).map(r=>esc(r[lng])).join(' ')+'</p></details></article>'
 }
 function lesson(j,s=0,m=0,c=0){
- page(1);i=j;stage=s;mode=m;activeRows=course[i][modes[mode]]
+ page(5,true);i=j;stage=s;mode=m;activeRows=course[i][modes[mode]]
  cursor=Math.min(activeRows.length-2,Math.max(0,c));switchTo(1,stage)
- area.innerHTML='<div class=row>'+btn('← 수업 목록','page(1)')+'<small>유형 완료 '+marks(j).length+' / 4</small></div><h1 style="margin:18px 0">'+titles[i]+'</h1><div class=types>'+modeNames.map((t,k)=>btn(t+(marks(i).includes(k)?' ✓':''),'lesson(i,0,'+k+')',k===mode?'primary':'')).join('')+'</div><div class=phases>'+steps.map((t,k)=>btn((k+1)+' '+t,'lesson(i,'+k+',mode)',stage===k?'current':'')).join('')+'</div><div id=soundMsg role=status></div>'+(stage===3?'':promptHTML())+'<div id=task>'+[flow,study,cues,exam][stage]()+'</div><div class="row actions">'+btn('대화 연습','page(2)')+(s===3?btn('이 유형 완료 ✓','markType()','primary'):btn(steps[s+1]+' →','lesson(i,stage+1,mode)','primary'))+'</div>'
+ area.innerHTML='<div class=row>'+btn('← 시험 대비','page(5)')+'<small>유형 완료 '+marks(j).length+' / 4</small></div><h1 style="margin:18px 0">'+titles[i]+'</h1><div class=types>'+modeNames.map((t,k)=>btn(t+(marks(i).includes(k)?' ✓':''),'lesson(i,0,'+k+')',k===mode?'primary':'')).join('')+'</div><div class=phases>'+steps.map((t,k)=>btn((k+1)+' '+t,'lesson(i,'+k+',mode)',stage===k?'current':'')).join('')+'</div><div id=soundMsg role=status></div>'+(stage===3?'':promptHTML())+'<div id=task>'+[flow,study,cues,exam][stage]()+'</div><div class="row actions">'+btn('대화 연습','page(2)')+(s===3?btn('이 유형 완료 ✓','markType()','primary'):btn(steps[s+1]+' →','lesson(i,stage+1,mode)','primary'))+'</div>'
  loadSound()
 }
 function markType(){
