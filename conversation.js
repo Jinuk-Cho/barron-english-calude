@@ -20,9 +20,10 @@ function openScreen(j,q){
  page(1,true);i=j;sceneURL(q);focusTab(1)
 }
 function chooseTheme(j){
+ if(j===13)return dealHub()
  openScreen(j,j===13?'?deal=0':j===12?'?intro=0':'?topic='+(j+1))
  area.innerHTML='<div class=row>'+btn('← 주제 목록','page(1)')+'<small>연습 완료 '+seen(j).length+' / '+themes[j].length+'</small></div><h1 class=sceneTitle>'+heading(j)+'</h1><div class=themeList>'+themes[j].map((t,k)=>btn('<span class=num>'+String(k+1).padStart(2,'0')+'</span><span><b>'+esc(t.name)+'</b><small>'+esc(t.role)+'</small></span><em>'+(seen(j).includes(k)?'✓':'→')+'</em>','scene('+j+','+k+')','themeItem')).join('')+'</div><div class=actions>'+(j>=12?'':btn('이 주제의 OPIc 시험 대비 →','lesson(i)'))+'</div>' 
- if(j===13)area.innerHTML+='<p>'+dealNote+'</p>'+pitchList()+toolbox()
+
 }
 function dialogReview(){
  const saved=[...titles.keys(),12,13].filter(j=>seen(j).length)
@@ -47,7 +48,12 @@ const currentTheme=()=>{
  const t=wholeScene()
  return fullView||band===3?t:{...t,turns:t.turns.slice(0,band*4)}
 }
-const historySet=()=>band===3?state.dialogues:(state.practice??={})[band]??(state.practice[band]={})
+state.dialogueLevels??={}
+for(const lev of [1,2]){
+ const prior=state.practice?.[lev]
+ if(prior&&!Array.isArray(prior)){state.dialogueLevels[lev]??=prior;delete state.practice[lev]}
+}
+const historySet=()=>band===3?state.dialogues:state.dialogueLevels[band]??(state.dialogueLevels[band]={})
 function nextStep(){
  if(fullView&&band<3)return btn('단계 연습으로 돌아가기','scene(i,sceneNo)')
  if(band<3)return btn('IM'+(band+1)+' · 다음 4개 대사 이어 보기','setBand('+(band+1)+',true)','primary')
@@ -129,7 +135,7 @@ function maskTurns(){
   $('#turn'+j+' .copy').hidden=speakerOnly;$('#turn'+j+' .cue').hidden=!speakerOnly||band===3
   $('#peek'+j).hidden=!speakerOnly;$('#peek'+j).textContent='내 대사 보기'
  }
- $('#explain').hidden=speakerOnly;if($('#dealAnswer'))$('#dealAnswer').parentElement.hidden=speakerOnly
+ $('#explain').hidden=speakerOnly;if($('#negChallenge'))$('#negChallenge').hidden=speakerOnly
  $('#roleTip').textContent=speakerOnly?'역할극 시작을 누르고 직접 말하세요. 내 차례마다 멈춥니다.':''
 }
 function turnBox(r,k){
@@ -152,11 +158,11 @@ function scene(j,k,kind='read',all=false){
  openScreen(j,(j===13?'?deal='+(k+1):j===12?'?intro='+(k+1):'?topic='+(j+1)+'&theme='+(k+1))+(kind==='ai'?'&ai=1':'')+(all?'&all=1':''))
  sceneNo=k;sceneState=kind;speakerOnly=false;ready=false
  const t=currentTheme();activeRows=t.turns.map(r=>[r[0],r[1],r[3],r[2]])
- area.innerHTML='<div class=row>'+btn('← '+heading(j),'chooseTheme(i)')+'<select id=selector aria-label="테마 선택" onchange="scene(i,+this.value)">'+themes[j].map((v,a)=>'<option value="'+a+'" '+(k===a?'selected':'')+'>'+(a+1)+' · '+esc(v.name)+'</option>').join('')+'</select></div><h1 class=sceneTitle>'+esc(t.name)+'</h1><p>'+roleName+'　↔　'+esc(t.role)+'</p><div id=soundMsg role=status>음원 준비 중…</div>'
+ area.innerHTML='<div class=row>'+btn('← '+(j===13?groupNames[dealGroup(k)]:heading(j)),j===13?'negList('+dealGroup(k)+')':'chooseTheme(i)')+'<select id=selector aria-label="테마 선택" onchange="scene(i,+this.value)">'+dealOptions(j,k)+'</select></div><h1 class=sceneTitle>'+esc(t.name)+'</h1><p>'+roleName+'　↔　'+esc(t.role)+'</p><div id=soundMsg role=status>음원 준비 중…</div>'
  if(j===13)area.innerHTML+='<small>'+dealNote+'</small>'
  area.innerHTML+=picker(true)+'<div class=levelSummary><b>'+t.turns.length+' / 12개 대사</b>'+(band===3?'':fullView?nextStep():btn('전체 12개 보기','scene(i,sceneNo,undefined,true)'))+'</div>'
  if(kind==='ai'){sceneAI(t);prepPair();return}
- area.innerHTML+=taskLine(t)+'<div class=consoleBar><button class=primary id=playScene onclick="playScene()">▶ 전체 듣기</button>'+btn('정지','sceneStop()')+'<button id=mask onclick="maskTurns()">'+['','따라 말하기','한국어 힌트','내 대사 가리기'][band]+'</button><select aria-label="속도" onchange="pace=+this.value;player.playbackRate=pace">'+[.75,.9,1,1.1].map(v=>'<option '+(rate===v?'selected':'')+' value="'+v+'">'+v+'×</option>').join('')+'</select></div><small id=roleTip aria-live=polite></small><div class=dialogLines>'+t.turns.map(turnBox).join('')+'</div><div class=actions>'+nextStep()+'</div>'+(i===13&&t.turns.length===12?objection():'')+notesFor(t)+'<article><b>내 말로 다시 대화하기</b><p>'+goals[band]+'</p>'+mic(-1)+'<div class=actions>'+btn('AI와 같은 상황 연습','scene(i,sceneNo,"ai",fullView)'.replaceAll('"',"'"))+btn(seen(i).includes(k)?'복습에 저장됨 ✓':'연습 완료 ✓','doneScene(this)','primary')+'</div></article><div class=row>'+(k?btn('← 이전 테마','scene(i,sceneNo-1)'):'<span></span>')+(k<themes[j].length-1?btn('다음 테마 →','scene(i,sceneNo+1)'):btn('주제 목록 →','page(1)'))+'</div>'
+ area.innerHTML+=taskLine(t)+'<div class=consoleBar><button class=primary id=playScene onclick="playScene()">▶ 전체 듣기</button>'+btn('정지','sceneStop()')+'<button id=mask onclick="maskTurns()">'+['','따라 말하기','한국어 힌트','내 대사 가리기'][band]+'</button><select aria-label="속도" onchange="pace=+this.value;player.playbackRate=pace">'+[.75,.9,1,1.1].map(v=>'<option '+(pace===v?'selected':'')+' value="'+v+'">'+v+'×</option>').join('')+'</select></div><small id=roleTip aria-live=polite></small><div class=dialogLines>'+t.turns.map(turnBox).join('')+'</div><div class=actions>'+nextStep()+'</div>'+decisionBox()+notesFor(t)+'<article><b>내 말로 다시 대화하기</b><p>'+goals[band]+'</p>'+mic(-1)+'<div class=actions>'+btn('AI와 같은 상황 연습','scene(i,sceneNo,"ai",fullView)'.replaceAll('"',"'"))+btn(seen(i).includes(k)?'복습에 저장됨 ✓':'연습 완료 ✓','doneScene(this)','primary')+'</div></article><div class=row>'+(j===13?dealNext():(k?btn('← 이전 테마','scene(i,sceneNo-1)'):'<span></span>'))+(j===13?'':k<themes[j].length-1?btn('다음 테마 →','scene(i,sceneNo+1)'):btn('주제 목록 →','page(1)'))+'</div>'
  prepPair()
 }
 function doneScene(b){historySet()[i]=[...new Set([...seen(i),sceneNo])];save();b.textContent='복습에 저장됨 ✓'}
@@ -168,6 +174,8 @@ function sceneAI(t){
 }
 function startConversation(){
  const q=new URLSearchParams(location.search),j=+q.get('topic')-1,k=+q.get('theme')-1
+ if(q.has('group')&&groupNames[Number(q.get('group'))-1])return negList(Number(q.get('group'))-1)
+ if(q.has('lesson')&&i===7&&q.get('type')==='past'&&!q.has('exam'))return scene(13,44,'read',true)
  if(q.has('deal')){
   const n=Number(q.get('deal'))-1
   return themes[13][n]?scene(13,n,q.get('ai')==='1'?'ai':'read',q.get('all')==='1'):chooseTheme(13)

@@ -3,7 +3,7 @@ const dealAudio={}
 const dealTitle=L('VST 협상 실전','Đàm phán cùng VST')
 const dealLabels=L(['파트너 선정','3년 비전','매출 목표','독점권','마진 방어','회계','물류','소싱'],['Đối tác','Tầm nhìn 3 năm','Doanh thu','Độc quyền','Biên lợi nhuận','Kế toán','Logistics','Thu mua'])
 const dealNote=L('모의 협상입니다. 매출 목표와 제안 조건은 연습용 가정이며 실제 실적이나 삼성의 발주 약속이 아닙니다.','Tình huống mô phỏng. Chỉ tiêu và điều kiện là giả định, không phải kết quả thực tế hay cam kết đặt hàng từ Samsung.')
-const dealIntro=()=>'<article class=warm><div class=row><b>'+dealTitle+'</b>'+btn(L('8개 협상 보기','8 tình huống')+' →','chooseTheme(13)','primary')+'</div><p>'+L('왜 VST인가 · 매출과 독점권 협상 · 회계 · 물류 · 소싱','Vì sao chọn VST · Doanh thu · Độc quyền · Kế toán · Logistics · Thu mua')+'</p></article>'
+const dealIntro=()=>'<article class=warm><div class=row><b>'+dealTitle+'</b>'+btn(L('8개 분야 · 80개 대화','8 lĩnh vực · 80 bài')+' →','chooseTheme(13)','primary')+'</div><p>'+L('왜 VST인가 · 매출과 독점권 협상 · 회계 · 물류 · 소싱','Vì sao chọn VST · Doanh thu · Độc quyền · Kế toán · Logistics · Thu mua')+'</p></article>'
 const dealTips=[
  ['고객이 지금 막힌 단계를 물어보세요.','Hỏi khách đang vướng ở bước nào.'],
  ['2시간 내 응답과 수리 완료를 구분하세요.','Phân biệt phản hồi trong hai giờ với hoàn tất sửa chữa.'],
@@ -25,6 +25,17 @@ themes.push(dealRaw.map((a,k)=>{
 async function prepDeal(){
  const id=session,key=lng+'-'+sceneNo
  try{
+  if(sceneNo>=8){
+   const n=sceneNo-7
+   if(!negSound[n])await fetchSound('neg-'+n+'.js')
+   if(id!==session)return false
+   sceneAudio=negSound[n][lng]
+   if(sceneAudio.length!==12)throw Error()
+   currentTheme().turns.forEach((r,j)=>clips[r[lng]]=sceneAudio[j])
+   ready=true
+   if($('#soundMsg'))$('#soundMsg').textContent=''
+   return true
+  }
   if(!dealAudio[key])await fetchSound('deal-'+key+'.js')
   if(id!==session)return false
   const a=dealAudio[key]
@@ -37,11 +48,11 @@ async function prepDeal(){
  }catch{if(id===session&&$('#soundMsg'))$('#soundMsg').innerHTML=btn(L('음원 다시 받기','Tải lại âm thanh'),'prepPair()');return false}
 }
 function toolbox(){
- const list=themes[13].map((t,k)=>'<details><summary style="cursor:pointer;padding:10px 0">'+dealLabels[k]+' · 8</summary>'+t.words.map(w=>'<p><b>'+esc(w[0])+' · '+esc(w[1])+'</b><br>'+esc(w[3])+'<br>'+esc(w[2])+'</p>').join('')+'</details>').join('')
+ const list=groupNames.map((label,k)=>'<details><summary style="cursor:pointer;padding:10px 0">'+label+' · '+L('10개 상황','10 tình huống')+'</summary>'+groupKeys(k).flatMap(x=>themes[13][x].words).map(w=>'<p><b>'+esc(w[0])+' · '+esc(w[1])+'</b><br>'+esc(w[3])+'<br>'+esc(w[2])+'</p>').join('')+'</details>').join('')
  return '<article><b>'+L('영어·중국어 용어 찾아보기','Tra cứu thuật ngữ Anh – Trung')+'</b>'+list+'</article>'
 }
 function objection(){
- const choices=[
+ const choices=sceneNo>=8?[1,...wholeScene().weak.slice(0,2),wholeScene().note,wholeScene().note]:[
  [5,'We know the right people. Leave it to us.','我们认识关键人物，交给我们吧。','인맥만 내세우면 상대가 미팅을 확약으로 받아들일 수 있어요. 기술 담당자와 시험 계획으로 대화를 돌리세요.','Đừng để quan hệ cá nhân bị hiểu thành lời hứa. Đề xuất đầu mối kỹ thuật và kế hoạch thử.'],
  [7,'We guarantee a repair within two hours.','我们保证两小时内修好。','응답 시간을 수리 보증으로 바꾸면 위험합니다. 누가 출동할지 설명하세요.','Đừng biến thời gian phản hồi thành hạn sửa xong. Nêu rõ ai đến xử lý.'],
  [7,'The market is big enough. We just need your trust.','市场足够大，您相信我们就行。','수량 가정이 있어야 검증할 수 있습니다. 점포 수와 재주문 횟수를 밝혀 보세요.','Nêu số cửa hàng và số lần đặt lại để kiểm chứng được mục tiêu.'],
@@ -51,7 +62,7 @@ function objection(){
  [9,'Please extend both at your standard rate.','两个箱子都按原价延期吧。','두 건을 함께 확정하는 대가로 총액 할인과 서면 기한을 요청하세요.','Dùng hai container để đàm phán tổng phí và hạn trả bằng văn bản.'],
  [7,'We can guarantee every quantity in our forecast.','预测里的数量我们都保证采购。','수요 전망을 의무 구매로 바꾸지 마세요. 서명된 발주서가 기준임을 명시하세요.','Không cam kết mua toàn bộ dự báo. Chỉ đơn hàng đã ký mới ràng buộc.']
  ][sceneNo]
- const q=choices[0],t=wholeScene(),r=t.turns[q+1],good=(sceneNo+1)%2
+ const q=choices[0],t=wholeScene(),r=t.turns[q+1],good=Math.random()<.5?0:1
  const option=j=>btn((j?'B. ':'A. ')+esc(j===good?r[lng]:choices[1+lng]),'dealFeedback('+(j===good)+','+(q+1)+')')
  return '<article><h2>'+L('상대의 반론에 답하기','Xử lý phản biện')+'</h2><p>'+esc(t.turns[q][lng])+'</p><p>'+esc(t.turns[q][2])+'</p>'+btn('▶ '+L('질문 듣기','Nghe đối tác'),'playScene('+q+','+q+')')+'<div style="display:grid;gap:8px;margin:12px 0">'+option(0)+option(1)+'</div><div id=dealAnswer hidden aria-live=polite><b></b><p>'+choices[3+langIdx]+'</p><p>'+esc(r[2])+'</p>'+btn('▶ '+L('추천 답변','Nghe câu mẫu'),'playScene('+(q+1)+','+(q+1)+')')+'</div></article>'
 }

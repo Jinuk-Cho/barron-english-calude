@@ -11,9 +11,9 @@
 @media(max-width:560px){.preferences{grid-template-columns:1fr;gap:12px}}
 </style><style>.preferences label span{background:transparent;padding:0;display:block}html[lang=vi] nav{gap:15px}html[lang=vi] h1{letter-spacing:-.6px}</style><main><header><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#172839"/><path stroke="white" stroke-width="3" stroke-linecap="round" d="M10 18v5m7-13v20m7-16v12m7-8v5"/></svg>BARRON</header>
 <h1></h1><div class=preferences><div class=langField><div id=ul>설명 언어 · Ngôn ngữ</div><div class=switchLang role=group aria-labelledby=ul><button type=button lang=ko value=ko>한국어</button><button type=button lang=vi value=vi>Tiếng Việt</button></div></div><label><span id=rl style="margin:0"></span><select id=job><option value=owner></option><option value=staff></option></select></label></div><p id=desc style="margin:0 0 20px"></p><nav>
-<a href="english.html">영어<b lang="en">English</b><p>IM1부터 IM3까지 · 133개 대화</p><span>영어 입장　→</span>
+<a href="english.html">영어<b lang="en">English</b><p>IM1부터 IM3까지 · 205개 대화</p><span>영어 입장　→</span>
 <svg viewBox="0 0 440 180" aria-hidden="true"><circle cx="319" cy="95" r="74" fill="#aacff2"/><path fill="#659ace" d="M100 180v-20h93v-24h34v-25h48v40h72v-30h59V85h34v95"/><path fill="#214f80" d="M213 180v-34h80V65l7-7 12-40 12 40 7 7v101h16v-28h18v-13h45v-18h30v73"/><circle cx="312" cy="87" r="13" fill="white"/><path d="M312 77v10l7 4" stroke="#214f80" fill="none" stroke-width="3"/></svg></a>
-<a href="chinese.html">중국어<b lang="zh-CN">中文</b><p>IM1부터 IM3까지 · 133개 대화</p><span>중국어 입장　→</span>
+<a href="chinese.html">중국어<b lang="zh-CN">中文</b><p>IM1부터 IM3까지 · 205개 대화</p><span>중국어 입장　→</span>
 <svg viewBox="0 0 440 180" aria-hidden="true"><circle cx="320" cy="96" r="74" fill="#ff966d"/><path fill="#d88264" d="M120 180v-15h102v-35h16v-23h28v33h83V68h24v70h19v-36h48v78"/><path fill="#833e37" d="M204 180v-20h61l37-57 4-100 6 100 29 60h35l10-127 15 125h39v19h-112l-22-60-26 60z"/><circle cx="306" cy="106" r="22" fill="#833e37"/><circle cx="306" cy="52" r="11" fill="#833e37"/></svg></a></nav></main><script>const params=new URLSearchParams(location.search)
 let lang=params.get('ui')||localStorage.vstUI||'ko'
 let job=params.get('role')||localStorage.vstRole||'owner'
@@ -33,7 +33,7 @@ function paint(){
  document.querySelectorAll('nav a').forEach((a,j)=>{
   const name=vi?['Tiếng Anh','Tiếng Trung'][j]:['영어','중국어'][j]
   a.firstChild.textContent=name
-  a.querySelector('p').textContent=vi?'133 tình huống gồm đàm phán VST · IM1 → IM3':'VST 협상 포함 133개 상황 · IM1 → IM3'
+  a.querySelector('p').textContent=vi?'205 tình huống · 80 bài đàm phán · IM1 → IM3':'협상 80개 포함 총 205개 상황 · IM1 → IM3'
   a.querySelector('span').textContent=(vi?'Bắt đầu':name+' 입장')+'　→'
   a.href=['english','chinese'][j]+(vi?'-vi':'')+'.html?role='+job
  })

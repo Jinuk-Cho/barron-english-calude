@@ -35,7 +35,7 @@ const lng=english?0:1, locale=english?'en-US':'zh-CN'
 state.practice=state.practice||{}
 const marks=j=>state.practice[j]||[]
 function switchTo(n,step=-1){
- let q=step>=0?'?lesson='+(i+1)+'&type='+modes[mode]+'&step='+step+(step===1?'&line='+(cursor+1):''):n===2?'?talk='+(i+1)+'&type='+modes[mode]:n>2?'?tab='+n:''
+ let q=step>=0?'?exam=1&lesson='+(i+1)+'&type='+modes[mode]+'&step='+step+(step===1?'&line='+(cursor+1):''):n===2?'?talk='+(i+1)+'&type='+modes[mode]:n>2?'?tab='+n:''
  q+=(q?"&":"?")+"role="+learnerRole
  history.replaceState(null,'',location.pathname+q)
  document.querySelectorAll('.langs a').forEach(a=>a.href=a.dataset.path+q)
@@ -47,6 +47,7 @@ function card(j){
 function home(filter=0){
  const list=[...new Set([...order(),...titles.map((_,j)=>j)])].filter(j=>!filter||life(j)===(filter===2))
  area.innerHTML='<div class=row><h1>Luyện thi OPIc</h1><small>Đã xong '+titles.filter((_,j)=>marks(j).length===4).length+' / 12</small></div><p>Bắt đầu với những câu trả lời dài, chúng tôi thực hành những kinh nghiệm trong quá khứ, những câu hỏi bất ngờ và cách giải quyết vấn đề..</p><div class=filters>'+['Tất cả','Công việc','Đời sống'].map((t,j)=>btn(t,'home('+j+')',j===filter?'on':'')).join('')+'</div><div class=units>'+list.map(card).join('')+'</div>'
+ area.insertAdjacentHTML('afterbegin',dealIntro()+'<p>'+L('아래는 1인 답변을 연습하는 OPIc 시험 자료입니다. 업무 역할극은 위 협상 메뉴에서 시작하세요.','Các bài bên dưới dành cho phần độc thoại OPIc. Để đóng vai, hãy mở mục đàm phán ở trên.')+'</p>')
 }
 function review(){
  const ids=titles.map((_,j)=>j).filter(j=>marks(j).length||state.done.includes(j))
@@ -133,6 +134,7 @@ function exam(){
  return '<article class=warm><b>Sau khi nghe câu hỏi, không có kịch bản '+actions[mode]+' Nhìn kìa.</b><div class=actions>'+btn('▶ Nghe câu hỏi','runTrack(0)','primary')+btn('Nghe chậm','runTrack(0,0,.8)')+btn('Dừng','stopSound()')+'</div><details class=notes><summary>Xem câu hỏi</summary>'+esc(textAt(0))+py(activeRows[0])+'<p>'+esc(activeRows[0][3])+'</p></details></article><article><b>Câu trả lời của tôi</b>'+mic(-1)+'<h2>Tự đánh giá</h2>'+checks[mode].map(x=>'<label><input type=checkbox> '+x+'</label>').join('')+'<details class=notes><summary>So với bài mẫu</summary>'+control()+'<p lang="'+locale+'">'+activeRows.slice(1).map(r=>esc(r[lng])).join(' ')+'</p></details></article>'
 }
 function lesson(j,s=0,m=0,c=0){
+ if(j===7&&m===1)return scene(13,44,'read',true)
  page(5,true);i=j;stage=s;mode=m;activeRows=course[i][modes[mode]]
  cursor=Math.min(activeRows.length-2,Math.max(0,c));switchTo(1,stage)
  area.innerHTML='<div class=row>'+btn('← Luyện thi','page(5)')+'<small>Đã hoàn thành '+marks(j).length+' / 4</small></div><h1 style="margin:18px 0">'+titles[i]+'</h1><div class=types>'+modeNames.map((t,k)=>btn(t+(marks(i).includes(k)?' ✓':''),'lesson(i,0,'+k+')',k===mode?'primary':'')).join('')+'</div><div class=phases>'+steps.map((t,k)=>btn((k+1)+' '+t,'lesson(i,'+k+',mode)',stage===k?'current':'')).join('')+'</div><div id=soundMsg role=status></div>'+(stage===3?'':promptHTML())+'<div id=task>'+[flow,study,cues,exam][stage]()+'</div><div class="row actions">'+btn('Luyện hội thoại','page(2)')+(s===3?btn('Hoàn thành phần này ✓','markType()','primary'):btn(steps[s+1]+' →','lesson(i,stage+1,mode)','primary'))+'</div>'
@@ -145,6 +147,7 @@ function markType(){
 }
 function parts(){return activeRows.slice(1).map(r=>r[lng])}
 function chat(){
+ if(i===7&&mode===1)return scene(13,44,"ai",true)
  activeRows=course[i][modes[mode]];historyAI=[];cursor=0
  area.innerHTML='<div class=row><h1>'+titles[i]+'</h1>'+btn('Về bài học','lesson(i,0,mode)')+'</div><div class=types>'+modeNames.map((t,k)=>btn(t,'mode='+k+';page(2)',k===mode?'primary':'')).join('')+'</div><div id=soundMsg></div>'+promptHTML()+'<div id=log aria-live=polite></div><article><label><input type=checkbox id=ai> Bật câu hỏi tiếp theo bằng AI</label><p>Ở chế độ cơ bản, bạn ghi âm và tự đánh giá. AI cần tải về khoảng 550 MB và có thể phải tải lại. Nên dùng máy tính và Wi-Fi. Phản hồi có thể sai.</p><small>Trình duyệt có thể gửi âm thanh đến dịch vụ nhận dạng bên ngoài. Dùng mục Ghi âm thử cho câu trả lời dài.</small><form class=actions><input type=text required placeholder="Nhập câu trả lời" maxlength=1500><button type=button id=speak onclick="listen()">Nói</button><button class=primary>Gửi</button></form><p id=notice role=status></p></article>'
  loadSound();$('form').onsubmit=e=>{e.preventDefault();respond()};$('#ai').onchange=async e=>{if(e.target.checked)await prepare();else note('Đã về chế độ cơ bản.')}

@@ -20,7 +20,7 @@ article{border-radius:17px;border-color:#d9e2e4}.zh{font:650 clamp(22px,3vw,32px
 @media(max-width:820px){.units{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:670px){header{justify-content:space-between}nav{order:3;width:100%;justify-content:space-between}nav button{flex:1}.identity{gap:8px;font-size:12px;margin-bottom:20px}.identity b{font-size:11px;padding:4px 7px}.units{grid-template-columns:1fr;gap:10px}.unit{padding:16px}.unit b{margin-top:7px;font-size:17px}.steps button{font-size:13px;padding:12px 2px}.brand{font-size:18px}.langs a{padding:7px 12px}main{padding-top:17px}}
 .langs a.active{background:#193b4b;color:#fff}
-</style><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="conversation.css?v=7">
+#negChallenge button{white-space:normal;overflow-wrap:anywhere;line-height:1.55;text-align:left}#negChallenge p{line-height:1.65}.themeItem small{white-space:normal;line-height:1.6}.unit small{white-space:normal}.unit{height:auto}.sceneTitle{overflow-wrap:anywhere}#selector{max-width:100%}</style><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="conversation.css?v=7">
 <header><a class="brand" href="./"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#172839"/><path stroke="white" stroke-width="3" stroke-linecap="round" d="M10 18v5m7-13v20m7-16v12m7-8v5"/></svg>BARRON</a><nav></nav><div class=langs><a data-path="english.html" href="english.html" class="">영어</a><a data-path="chinese.html" href="chinese.html" class="active">중국어</a></div></header><main><div class="identity"><b>IM1 → IM2 → IM3</b><span>하노이 유통회사 대표 · 한국인</span></div><section></section><div id=status role=status></div></main>
 <script>const english=false;
 const viet=false, learnerRole=(new URLSearchParams(location.search).get('role')||localStorage.vstRole)==='staff'?'staff':'owner', employee=learnerRole==='staff'
@@ -52,7 +52,7 @@ function greetings(){return '<article><b>두 인사 비교하기</b><p>你好는
 function page(n,skip=false){sceneState='';if(i>=12)i=0;
  session++;stopSound();recognition?.abort();recognition=null;window.scrollTo(0,0);if(rec?.state==='recording')rec.stop();msg('')
  n=n||1;switchTo(n)
- $('nav').innerHTML=['실전 대화','질문 연습','복습','설정','시험 대비'].map((x,j)=>btn(x,'page('+(j+1)+')',j+1===n?'on':'')).join('')
+ $('nav').innerHTML=['실전 대화','질문 연습','복습','설정','OPIc 시험'].map((x,j)=>btn(x,'page('+(j+1)+')',j+1===n?'on':'')).join('')
  if(!skip&&n===1)dialogueHome();if(n===5)home()
  if(n===2){if(employee)staffPractice();else chat()}if(employee&&n===5)ownerPractice()
  if(n===3)dialogReview()
@@ -235,7 +235,7 @@ async function respond(){
 }
 
 </script>
-<script src="curriculum.js"></script><script src="studio.js?v=6"></script><script src="themes.js?v=5"></script><script src="teamData.js?v=6"></script><script src="persona.js?v=7"></script><script src="deals.js?v=8"></script><script src="conversation.js?v=8"></script>
+<script src="curriculum.js"></script><script src="studio.js?v=9"></script><script src="themes.js?v=5"></script><script src="teamData.js?v=6"></script><script src="persona.js?v=7"></script><script src="deals.js?v=9"></script><script src="negotiations.js?v=9"></script><script src="conversation.js?v=9"></script>
 <script>
 const route=new URLSearchParams(location.search)
 mode=Math.max(0,modes.indexOf(route.get('type')))
