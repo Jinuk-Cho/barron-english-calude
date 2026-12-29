@@ -24,3 +24,12 @@
 #selector{max-width:100%}
 @media(max-width:700px){.themeList,.words{grid-template-columns:1fr;gap:6px}.themeItem{padding:13px}.bubble{width:95%;padding:14px 16px}.consoleBar{gap:4px}.consoleBar button,.consoleBar select{padding:10px 7px;font-size:13px}.consoleBar select{max-width:75px}.sceneTitle{font-size:22px}.point .row{gap:6px}.words .cite{padding:8px}nav button{font-size:13px;padding:10px 6px;white-space:nowrap}nav{gap:0}}
 @media(max-width:370px){.consoleBar{display:grid;grid-template-columns:1fr 1fr}.consoleBar select{max-width:none}.consoleBar button,.consoleBar select{min-height:39px}.bubble button{min-height:40px}}
+
+.steps{margin:14px 0 20px}.levelbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.levelbar button{display:grid;gap:4px;background:#fff;border:1px solid #ccd9db;padding:13px 3px;min-width:0;color:#234450}
+.levelbar b{font-size:19px}.levelbar span,.levelbar small{font-size:13px;color:inherit}
+.levelbar button[aria-pressed=true]{background:#145f55;color:white;border-color:#145f55}
+.steps p{font-size:15px;margin:12px 0 4px;line-height:1.6}
+.levelSummary{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.cue{line-height:1.65;margin:12px 0;font-size:18px}
+@media(max-width:410px){.levelbar span,.levelbar small{font-size:12px}.levelbar{gap:4px}}
