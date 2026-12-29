@@ -2,7 +2,7 @@ const voicesByPair=Object.create(null)
 let sceneNo=0, sceneState='', speakerOnly=false
 state.dialogues=state.dialogues||{}
 const seen=j=>historySet()[j]||[]
-const heading=j=>j===12?'Tự giới thiệu':titles[j]
+const heading=j=>j===13?dealTitle:j===12?'Tự giới thiệu':titles[j]
 function sceneURL(q){
  q+="&level="+band+"&role="+learnerRole
  history.replaceState(null,'',location.pathname+q)
@@ -14,17 +14,18 @@ function focusTab(n){
 function dialogueHome(filter=0){
  const orderList=[...new Set([...order(),...titles.map((_,j)=>j)])]
  const ids=employee?(filter?sections[filter-1]:orderList):orderList.filter(j=>!filter||life(j)===(filter===2))
- area.innerHTML='<div class=row><h1>Hội thoại</h1><small>IM'+band+' · Đã xong '+titles.reduce((s,_,j)=>s+seen(j).length,0)+' / 120</small></div>'+picker()+'<article class=warm><div class=row><b>' + (employee?L('내 소개 · 린','Tự giới thiệu · Linh'):L('내 소개 · 조진욱','Tự giới thiệu · Jinuk Cho')) + '</b>'+btn('5 tình huống →','chooseTheme(12)','primary')+'</div>Từ lần đầu gặp mặt đến câu lạc bộ sách · 12 lượt mỗi bài</article><p>Chọn chủ đề và tình huống muốn luyện.</p><div class=filters>'+(employee?[L('전체','Tất cả'),...jobs]:['Tất cả','Công việc','Đời sống']).map((t,j)=>btn(t,'dialogueHome('+j+')',j===filter?'on':'')).join('')+'</div><div class=units>'+ids.map(j=>btn('<span class=num>'+String(j+1).padStart(2,'0')+'</span><span class="tag '+(life(j)?'life':'')+'">'+(employee?jobs[sections.findIndex(a=>a.includes(j))]:(life(j)?L('일상','Đời sống'):L('업무','Công việc')))+'</span><b>'+heading(j)+'</b><small>'+esc(themes[j][0]?.name||'Đang chuẩn bị')+' và 9 tình huống khác</small><em>'+(seen(j).length?seen(j).length+' / 10':'→')+'</em>','chooseTheme('+j+')','unit')).join('')+'</div>'
+ area.innerHTML='<div class=row><h1>Hội thoại</h1><small>IM'+band+' · Đã xong '+titles.reduce((s,_,j)=>s+seen(j).length,0)+' / 120</small></div>'+picker()+dealIntro()+'<article class=warm><div class=row><b>' + (employee?L('내 소개 · 린','Tự giới thiệu · Linh'):L('내 소개 · 조진욱','Tự giới thiệu · Jinuk Cho')) + '</b>'+btn('5 tình huống →','chooseTheme(12)','primary')+'</div>Từ lần đầu gặp mặt đến câu lạc bộ sách · 12 lượt mỗi bài</article><p>Chọn chủ đề và tình huống muốn luyện.</p><div class=filters>'+(employee?[L('전체','Tất cả'),...jobs]:['Tất cả','Công việc','Đời sống']).map((t,j)=>btn(t,'dialogueHome('+j+')',j===filter?'on':'')).join('')+'</div><div class=units>'+ids.map(j=>btn('<span class=num>'+String(j+1).padStart(2,'0')+'</span><span class="tag '+(life(j)?'life':'')+'">'+(employee?jobs[sections.findIndex(a=>a.includes(j))]:(life(j)?L('일상','Đời sống'):L('업무','Công việc')))+'</span><b>'+heading(j)+'</b><small>'+esc(themes[j][0]?.name||'Đang chuẩn bị')+' và 9 tình huống khác</small><em>'+(seen(j).length?seen(j).length+' / 10':'→')+'</em>','chooseTheme('+j+')','unit')).join('')+'</div>'
 }
 function openScreen(j,q){
  page(1,true);i=j;sceneURL(q);focusTab(1)
 }
 function chooseTheme(j){
- openScreen(j,j===12?'?intro=0':'?topic='+(j+1))
- area.innerHTML='<div class=row>'+btn('← Chủ đề','page(1)')+'<small>Hoàn thành '+seen(j).length+' / '+themes[j].length+'</small></div><h1 class=sceneTitle>'+heading(j)+'</h1><div class=themeList>'+themes[j].map((t,k)=>btn('<span class=num>'+String(k+1).padStart(2,'0')+'</span><span><b>'+esc(t.name)+'</b><small>'+esc(t.role)+'</small></span><em>'+(seen(j).includes(k)?'✓':'→')+'</em>','scene('+j+','+k+')','themeItem')).join('')+'</div><div class=actions>'+(j===12?'':btn('Luyện thi theo chủ đề Luyện thi OPIc →','lesson(i)'))+'</div>'
+ openScreen(j,j===13?'?deal=0':j===12?'?intro=0':'?topic='+(j+1))
+ area.innerHTML='<div class=row>'+btn('← Chủ đề','page(1)')+'<small>Hoàn thành '+seen(j).length+' / '+themes[j].length+'</small></div><h1 class=sceneTitle>'+heading(j)+'</h1><div class=themeList>'+themes[j].map((t,k)=>btn('<span class=num>'+String(k+1).padStart(2,'0')+'</span><span><b>'+esc(t.name)+'</b><small>'+esc(t.role)+'</small></span><em>'+(seen(j).includes(k)?'✓':'→')+'</em>','scene('+j+','+k+')','themeItem')).join('')+'</div><div class=actions>'+(j>=12?'':btn('Luyện thi theo chủ đề Luyện thi OPIc →','lesson(i)'))+'</div>' 
+ if(j===13)area.innerHTML+='<p>'+dealNote+'</p>'+pitchList()+toolbox()
 }
 function dialogReview(){
- const saved=[...titles.keys(),12].filter(j=>seen(j).length)
+ const saved=[...titles.keys(),12,13].filter(j=>seen(j).length)
  area.innerHTML='<h1>IM'+band+' Ôn hội thoại</h1>'+picker()+''+(saved.length?saved.map(j=>'<article><b>'+heading(j)+'</b><div class=actions>'+seen(j).map(k=>btn(esc(themes[j][k].name),'scene('+j+','+k+')')).join('')+'</div></article>').join(''):'<p>Nhấn Hoàn thành ở cuối bài để lưu vào đây.</p>')+'<div id=prior></div>'
  const old=area.innerHTML;review();area.innerHTML=old+'<h2>Luyện thi OPIc</h2>'+area.innerHTML.replace('<h1>Ôn tập</h1>','')
 }
@@ -54,6 +55,7 @@ function nextStep(){
 }
 const pairKey=()=>[lng,i,i===12?sceneNo:Math.floor(sceneNo/2)].join('-')
 async function prepPair(){
+ if(i===13)return prepDeal()
  const id=session,key=pairKey(),extra=[lng,i,Math.floor(sceneNo/5)].join('-')
  try{
   const jobs=[]
@@ -127,7 +129,7 @@ function maskTurns(){
   $('#turn'+j+' .copy').hidden=speakerOnly;$('#turn'+j+' .cue').hidden=!speakerOnly||band===3
   $('#peek'+j).hidden=!speakerOnly;$('#peek'+j).textContent='Xem lời của tôi'
  }
- $('#explain').hidden=speakerOnly
+ $('#explain').hidden=speakerOnly;if($('#dealAnswer'))$('#dealAnswer').parentElement.hidden=speakerOnly
  $('#roleTip').textContent=speakerOnly?'Nhấn Bắt đầu đóng vai. Bài sẽ dừng ở mỗi lượt của bạn.':''
 }
 function turnBox(r,k){
@@ -147,13 +149,14 @@ function notesFor(t){
 }
 function scene(j,k,kind='read',all=false){
  fullView=all;pace=[1,.9,1,1][band]
- openScreen(j,(j===12?'?intro='+(k+1):'?topic='+(j+1)+'&theme='+(k+1))+(kind==='ai'?'&ai=1':'')+(all?'&all=1':''))
+ openScreen(j,(j===13?'?deal='+(k+1):j===12?'?intro='+(k+1):'?topic='+(j+1)+'&theme='+(k+1))+(kind==='ai'?'&ai=1':'')+(all?'&all=1':''))
  sceneNo=k;sceneState=kind;speakerOnly=false;ready=false
  const t=currentTheme();activeRows=t.turns.map(r=>[r[0],r[1],r[3],r[2]])
  area.innerHTML='<div class=row>'+btn('← '+heading(j),'chooseTheme(i)')+'<select id=selector aria-label="Chọn tình huống" onchange="scene(i,+this.value)">'+themes[j].map((v,a)=>'<option value="'+a+'" '+(k===a?'selected':'')+'>'+(a+1)+' · '+esc(v.name)+'</option>').join('')+'</select></div><h1 class=sceneTitle>'+esc(t.name)+'</h1><p>'+roleName+'　↔　'+esc(t.role)+'</p><div id=soundMsg role=status>Đang tải âm thanh…</div>'
+ if(j===13)area.innerHTML+='<small>'+dealNote+'</small>'
  area.innerHTML+=picker(true)+'<div class=levelSummary><b>'+t.turns.length+' / 12 lượt</b>'+(band===3?'':fullView?nextStep():btn('Xem đủ 12 lượt','scene(i,sceneNo,undefined,true)'))+'</div>'
  if(kind==='ai'){sceneAI(t);prepPair();return}
- area.innerHTML+=taskLine(t)+'<div class=consoleBar><button class=primary id=playScene onclick="playScene()">▶ Nghe tất cả</button>'+btn('Dừng','sceneStop()')+'<button id=mask onclick="maskTurns()">'+['','Nhắc lại','Gợi ý tiếng Việt','Ẩn lời của tôi'][band]+'</button><select aria-label="Tốc độ" onchange="pace=+this.value;player.playbackRate=pace">'+[.75,.9,1,1.1].map(v=>'<option '+(rate===v?'selected':'')+' value="'+v+'">'+v+'×</option>').join('')+'</select></div><small id=roleTip aria-live=polite></small><div class=dialogLines>'+t.turns.map(turnBox).join('')+'</div><div class=actions>'+nextStep()+'</div>'+notesFor(t)+'<article><b>Thử nói theo cách của bạn</b><p>'+goals[band]+'</p>'+mic(-1)+'<div class=actions>'+btn('Luyện với AI','scene(i,sceneNo,"ai",fullView)'.replaceAll('"',"'"))+btn(seen(i).includes(k)?'Đã lưu để ôn ✓':'Hoàn thành ✓','doneScene(this)','primary')+'</div></article><div class=row>'+(k?btn('← Bài trước','scene(i,sceneNo-1)'):'<span></span>')+(k<themes[j].length-1?btn('Bài sau →','scene(i,sceneNo+1)'):btn('Chủ đề →','page(1)'))+'</div>'
+ area.innerHTML+=taskLine(t)+'<div class=consoleBar><button class=primary id=playScene onclick="playScene()">▶ Nghe tất cả</button>'+btn('Dừng','sceneStop()')+'<button id=mask onclick="maskTurns()">'+['','Nhắc lại','Gợi ý tiếng Việt','Ẩn lời của tôi'][band]+'</button><select aria-label="Tốc độ" onchange="pace=+this.value;player.playbackRate=pace">'+[.75,.9,1,1.1].map(v=>'<option '+(rate===v?'selected':'')+' value="'+v+'">'+v+'×</option>').join('')+'</select></div><small id=roleTip aria-live=polite></small><div class=dialogLines>'+t.turns.map(turnBox).join('')+'</div><div class=actions>'+nextStep()+'</div>'+(i===13&&t.turns.length===12?objection():'')+notesFor(t)+'<article><b>Thử nói theo cách của bạn</b><p>'+goals[band]+'</p>'+mic(-1)+'<div class=actions>'+btn('Luyện với AI','scene(i,sceneNo,"ai",fullView)'.replaceAll('"',"'"))+btn(seen(i).includes(k)?'Đã lưu để ôn ✓':'Hoàn thành ✓','doneScene(this)','primary')+'</div></article><div class=row>'+(k?btn('← Bài trước','scene(i,sceneNo-1)'):'<span></span>')+(k<themes[j].length-1?btn('Bài sau →','scene(i,sceneNo+1)'):btn('Chủ đề →','page(1)'))+'</div>'
  prepPair()
 }
 function doneScene(b){historySet()[i]=[...new Set([...seen(i),sceneNo])];save();b.textContent='Đã lưu để ôn ✓'}
@@ -165,6 +168,10 @@ function sceneAI(t){
 }
 function startConversation(){
  const q=new URLSearchParams(location.search),j=+q.get('topic')-1,k=+q.get('theme')-1
+ if(q.has('deal')){
+  const n=Number(q.get('deal'))-1
+  return themes[13][n]?scene(13,n,q.get('ai')==='1'?'ai':'read',q.get('all')==='1'):chooseTheme(13)
+ }
  if(q.has('intro')){
   const n=Number(q.get('intro'))-1
   return themes[12][n]?scene(12,n,q.get('ai')==='1'?'ai':'read',q.get('all')==='1'):chooseTheme(12)

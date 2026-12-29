@@ -49,7 +49,7 @@ function say(t,s=1,device=false){
  speechSynthesis.speak(u)
 }
 function greetings(){return '<article><b>두 인사 비교하기</b><p>你好는 두 3성이 이어져 첫 음절이 올라가요. 您好는 첫 음절 끝에 n 소리가 있어요.</p>'+['你好！','您好！','赵陈旭','你好！我叫赵陈旭。'].map((t,j)=>'<div class="row" style="padding:10px 0;border-top:1px solid #eee"><div><b lang="zh-CN">'+t+'</b><br><small>'+['Nǐ hǎo → Ní hǎo · 니 하오','Nín hǎo · 닌 하오 (공손한 인사)','Zhào Chénxù · 4성, 2성, 4성','Ní hǎo! Wǒ jiào Zhào Chénxù.'][j]+'</small></div><div>'+btn('▶ 듣기','say(Object.keys(clips)['+(36+j)+'])')+' '+btn('천천히','say(Object.keys(clips)['+(36+j)+'],.8)')+'</div></div>').join('')+'</article>'}
-function page(n,skip=false){sceneState='';if(i===12)i=0;
+function page(n,skip=false){sceneState='';if(i>=12)i=0;
  session++;stopSound();recognition?.abort();recognition=null;window.scrollTo(0,0);if(rec?.state==='recording')rec.stop();msg('')
  n=n||1;switchTo(n)
  $('nav').innerHTML=['실전 대화','질문 연습','복습','설정','시험 대비'].map((x,j)=>btn(x,'page('+(j+1)+')',j+1===n?'on':'')).join('')
@@ -235,7 +235,7 @@ async function respond(){
 }
 
 </script>
-<script src="curriculum.js"></script><script src="studio.js?v=6"></script><script src="themes.js?v=5"></script><script src="teamData.js?v=6"></script><script src="persona.js?v=7"></script><script src="conversation.js?v=6"></script>
+<script src="curriculum.js"></script><script src="studio.js?v=6"></script><script src="themes.js?v=5"></script><script src="teamData.js?v=6"></script><script src="persona.js?v=7"></script><script src="deals.js?v=8"></script><script src="conversation.js?v=8"></script>
 <script>
 const route=new URLSearchParams(location.search)
 mode=Math.max(0,modes.indexOf(route.get('type')))

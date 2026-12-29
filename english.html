@@ -48,7 +48,7 @@ function say(t,s=1,device=false){
  u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))msg('기기의 영어 음성 설정을 확인하세요.')}
  speechSynthesis.speak(u)
 }
-function page(n,skip=false){sceneState='';if(i===12)i=0;
+function page(n,skip=false){sceneState='';if(i>=12)i=0;
  session++;stopSound();recognition?.abort();recognition=null;window.scrollTo(0,0);if(rec?.state==='recording')rec.stop();msg('')
  n=n||1;switchTo(n)
  $('nav').innerHTML=['실전 대화','질문 연습','복습','설정','시험 대비'].map((x,j)=>btn(x,'page('+(j+1)+')',j+1===n?'on':'')).join('')
@@ -234,7 +234,7 @@ async function respond(){
 }
 
 </script>
-<script src="curriculum.js"></script><script src="studio.js?v=6"></script><script src="themes.js?v=5"></script><script src="teamData.js?v=6"></script><script src="persona.js?v=7"></script><script src="conversation.js?v=6"></script>
+<script src="curriculum.js"></script><script src="studio.js?v=6"></script><script src="themes.js?v=5"></script><script src="teamData.js?v=6"></script><script src="persona.js?v=7"></script><script src="deals.js?v=8"></script><script src="conversation.js?v=8"></script>
 <script>
 const route=new URLSearchParams(location.search)
 mode=Math.max(0,modes.indexOf(route.get('type')))

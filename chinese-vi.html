@@ -49,7 +49,7 @@ function say(t,s=1,device=false){
  speechSynthesis.speak(u)
 }
 function greetings(){return '<article><b>So sánh hai lời chào</b><p>你好 có hai thanh 3 liền nhau nên âm đầu lên giọng. 您好 có âm cuối n  ở âm tiết đầu.</p>'+['你好！','您好！','赵陈旭','你好！我叫赵陈旭。'].map((t,j)=>'<div class="row" style="padding:10px 0;border-top:1px solid #eee"><div><b lang="zh-CN">'+t+'</b><br><small>'+['Nǐ hǎo → Ní hǎo · thân mật','Nín hǎo · lịch sự (cách chào trang trọng)','Zhào Chénxù · thanh 4, thanh 2, thanh 4','Ní hǎo! Wǒ jiào Zhào Chénxù.'][j]+'</small></div><div>'+btn('▶ Nghe','say(Object.keys(clips)['+(36+j)+'])')+' '+btn('Nghe chậm','say(Object.keys(clips)['+(36+j)+'],.8)')+'</div></div>').join('')+'</article>'}
-function page(n,skip=false){sceneState='';if(i===12)i=0;
+function page(n,skip=false){sceneState='';if(i>=12)i=0;
  session++;stopSound();recognition?.abort();recognition=null;window.scrollTo(0,0);if(rec?.state==='recording')rec.stop();msg('')
  n=n||1;switchTo(n)
  $('nav').innerHTML=['Hội thoại','Hỏi đáp','Ôn tập','Cài đặt','Luyện thi'].map((x,j)=>btn(x,'page('+(j+1)+')',j+1===n?'on':'')).join('')
@@ -235,7 +235,7 @@ async function respond(){
 }
 
 </script>
-<script src="curriculum-vi.js"></script><script src="studio-vi.js?v=6"></script><script src="themes.js?v=5"></script><script src="viLessons.js?v=6"></script><script src="teamData.js?v=6"></script><script src="persona.js?v=7"></script><script src="conversation-vi.js?v=6"></script>
+<script src="curriculum-vi.js"></script><script src="studio-vi.js?v=6"></script><script src="themes.js?v=5"></script><script src="viLessons.js?v=6"></script><script src="teamData.js?v=6"></script><script src="persona.js?v=7"></script><script src="deals.js?v=8"></script><script src="conversation-vi.js?v=8"></script>
 <script>
 const route=new URLSearchParams(location.search)
 mode=Math.max(0,modes.indexOf(route.get('type')))
