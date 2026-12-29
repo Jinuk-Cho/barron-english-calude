@@ -12,13 +12,17 @@ function changePrefs(which,val){
 }
 const prefBox=document.createElement('div')
 prefBox.className='preferences'
-prefBox.innerHTML='<label>'+L('설명 언어','Ngôn ngữ giải thích')+'<select id="displayLang"><option value="ko">한국어</option><option value="vi">Tiếng Việt</option></select></label><label>'+L('학습 시점','Vai trò')+'<select id="learner"><option value="owner">'+L('한국인 대표','Giám đốc người Hàn')+'</option><option value="staff">'+L('베트남 직원','Nhân viên Việt Nam')+'</option></select></label>'
+prefBox.innerHTML='<div class=langField><div id=ul>설명 언어 · Ngôn ngữ</div><div class=switchLang role=group aria-labelledby=ul><button type=button lang=ko value=ko>한국어</button><button type=button lang=vi value=vi>Tiếng Việt</button></div></div><label>'+L('학습 시점','Vai trò')+'<select id="learner"><option value="owner">'+L('한국인 대표','Giám đốc người Hàn')+'</option><option value="staff">'+L('베트남 직원','Nhân viên Việt Nam')+'</option></select></label>'
 document.querySelector('.identity').after(prefBox)
 document.querySelector('.identity span').textContent=roleName+' · '+L('하노이','Hà Nội')
-$('#displayLang').value=viet?'vi':'ko'
+prefBox.querySelectorAll('.switchLang button').forEach(b=>{
+ const active=b.value===(viet?'vi':'ko')
+ b.setAttribute('aria-pressed',active)
+ b.onclick=()=>{if(!active)changePrefs('ui',b.value)}
+})
 $('#learner').value=employee?'staff':'owner'
 $('#learner').onchange=e=>changePrefs('role',e.target.value)
-$('#displayLang').onchange=e=>changePrefs('ui',e.target.value)
+
 const taskLine=(t)=>employee?'<article class="mission"><b>'+L('린의 업무 연습','Nhiệm vụ của Linh')+'</b><p>'+esc(t.task)+'</p><button id=workturn onclick="goWork()">'+L('업무 대사 연습','Luyện câu công việc')+' →</button></article>':''
 function goWork(){
  const k=wholeScene().target

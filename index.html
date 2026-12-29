@@ -1,15 +1,23 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Barron · 언어 선택</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f8f9;color:#172839;font:16px/1.5 system-ui,sans-serif}main{width:min(92%,920px);margin:auto;padding:5vh 0}header{display:flex;align-items:center;gap:12px;border-bottom:1px solid #dadad7;padding-bottom:24px;letter-spacing:2px;font:bold 22px Georgia}header svg{width:38px}h1{margin:9vh 0 32px;font-size:clamp(23px,4vw,36px);letter-spacing:-1.5px}nav{display:grid;grid-template-columns:1fr 1fr;gap:20px}a{position:relative;isolation:isolate;padding:32px;border-radius:26px;background:#e1edf9;text-decoration:none;color:#194775;overflow:hidden;transition:transform .2s}a:last-child{background:#f9e7d8;color:#a23625}a:hover,a:focus-visible{transform:translateY(-4px);outline:2px solid}a svg{position:absolute;bottom:0;right:0;width:100%;z-index:-1}b{display:block;font:700 46px/1.3 Georgia,serif;margin:8px 0}span{display:inline-block;padding:10px 17px;background:white;border-radius:30px;font-weight:bold;margin:90px 0 0}p{margin:0;font-size:15px}@media(max-width:670px){nav{grid-template-columns:1fr;gap:15px}h1{margin:32px 0 22px}main{padding:24px 0}a{padding:22px}span{margin-top:40px}a svg{max-width:330px}b{font-size:34px}}
-.preferences{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 20px}.preferences label{display:grid;gap:5px;font:600 13px/1.4 system-ui;color:#31545c;min-width:0}.preferences select{min-width:0;width:100%;background:white;color:#173948;border:1px solid #bacfd2;border-radius:11px;padding:10px 7px;font:500 15px system-ui;min-height:44px}.mission{background:#eef6ff;border-left:4px solid #417baf}.mission p{margin:6px 0 10px}.mission button{color:#184d7e}html[lang=vi] body{word-break:normal;overflow-wrap:anywhere;letter-spacing:normal}html[lang=vi] nav{flex-wrap:wrap}html[lang=vi] header{flex-wrap:wrap}html[lang=vi] .consoleBar,html[lang=vi] .filters{display:flex;flex-wrap:wrap}html[lang=vi] .consoleBar>*{flex:1 1 80px}html[lang=vi] .unit{height:auto}html[lang=vi] .levelbar span{font-size:12px}html[lang=vi] .levelbar button{padding:8px 3px}html[lang=vi] .row{flex-wrap:wrap}html[lang=vi] .themeItem span{min-width:0}html[lang=vi] button{white-space:normal}html[lang=vi] .identity{flex-wrap:wrap}html[lang=vi] input,html[lang=vi] select{max-width:100%}@media(max-width:520px){.preferences{gap:6px}.preferences select{font-size:13px}html[lang=vi] .langs a{font-size:12px;padding:6px}html[lang=vi] nav button{font-size:12px;padding:7px 5px}html[lang=vi] nav{justify-content:flex-start;gap:3px}html[lang=vi] .units{grid-template-columns:1fr}}h1{margin:5vh 0 14px}.preferences{max-width:580px}header{justify-content:flex-start}</style><style>.preferences label span{background:transparent;padding:0;display:block}html[lang=vi] nav{gap:15px}html[lang=vi] h1{letter-spacing:-.6px}</style><main><header><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#172839"/><path stroke="white" stroke-width="3" stroke-linecap="round" d="M10 18v5m7-13v20m7-16v12m7-8v5"/></svg>BARRON</header>
-<h1></h1><div class=preferences><label><span id=ul style="margin:0"></span><select id=ui><option value=ko>한국어</option><option value=vi>Tiếng Việt</option></select></label><label><span id=rl style="margin:0"></span><select id=job><option value=owner></option><option value=staff></option></select></label></div><p id=desc style="margin:0 0 20px"></p><nav>
+.preferences{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 20px}.preferences label{display:grid;gap:5px;font:600 13px/1.4 system-ui;color:#31545c;min-width:0}.preferences select{min-width:0;width:100%;background:white;color:#173948;border:1px solid #bacfd2;border-radius:11px;padding:10px 7px;font:500 15px system-ui;min-height:44px}.mission{background:#eef6ff;border-left:4px solid #417baf}.mission p{margin:6px 0 10px}.mission button{color:#184d7e}html[lang=vi] body{word-break:normal;overflow-wrap:anywhere;letter-spacing:normal}html[lang=vi] nav{flex-wrap:wrap}html[lang=vi] header{flex-wrap:wrap}html[lang=vi] .consoleBar,html[lang=vi] .filters{display:flex;flex-wrap:wrap}html[lang=vi] .consoleBar>*{flex:1 1 80px}html[lang=vi] .unit{height:auto}html[lang=vi] .levelbar span{font-size:12px}html[lang=vi] .levelbar button{padding:8px 3px}html[lang=vi] .row{flex-wrap:wrap}html[lang=vi] .themeItem span{min-width:0}html[lang=vi] button{white-space:normal}html[lang=vi] .identity{flex-wrap:wrap}html[lang=vi] input,html[lang=vi] select{max-width:100%}@media(max-width:520px){.preferences{gap:6px}.preferences select{font-size:13px}html[lang=vi] .langs a{font-size:12px;padding:6px}html[lang=vi] nav button{font-size:12px;padding:7px 5px}html[lang=vi] nav{justify-content:flex-start;gap:3px}html[lang=vi] .units{grid-template-columns:1fr}}h1{margin:5vh 0 14px}.preferences{max-width:580px}header{justify-content:flex-start}
+.preferences .langField{min-width:0;display:grid;gap:5px;font:600 13px/1.4 system-ui;color:#31545c}
+.preferences .switchLang{display:grid;grid-template-columns:1fr 1fr;padding:3px;background:#e1eaed;border-radius:12px;gap:3px}
+.preferences .switchLang button{cursor:pointer;min-height:44px;padding:6px;border:none;border-radius:9px;font:600 15px system-ui;color:#213d48;background:transparent;white-space:nowrap}
+.preferences .switchLang button[aria-pressed=true]{color:white;background:#173b4a}
+.preferences .switchLang button:focus-visible{outline:3px solid #d68430;outline-offset:2px}
+.preferences select{min-height:50px}
+@media(max-width:560px){.preferences{grid-template-columns:1fr;gap:12px}}
+</style><style>.preferences label span{background:transparent;padding:0;display:block}html[lang=vi] nav{gap:15px}html[lang=vi] h1{letter-spacing:-.6px}</style><main><header><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#172839"/><path stroke="white" stroke-width="3" stroke-linecap="round" d="M10 18v5m7-13v20m7-16v12m7-8v5"/></svg>BARRON</header>
+<h1></h1><div class=preferences><div class=langField><div id=ul>설명 언어 · Ngôn ngữ</div><div class=switchLang role=group aria-labelledby=ul><button type=button lang=ko value=ko>한국어</button><button type=button lang=vi value=vi>Tiếng Việt</button></div></div><label><span id=rl style="margin:0"></span><select id=job><option value=owner></option><option value=staff></option></select></label></div><p id=desc style="margin:0 0 20px"></p><nav>
 <a href="english.html">영어<b lang="en">English</b><p>IM1부터 IM3까지 · 125개 대화</p><span>영어 입장　→</span>
 <svg viewBox="0 0 440 180" aria-hidden="true"><circle cx="319" cy="95" r="74" fill="#aacff2"/><path fill="#659ace" d="M100 180v-20h93v-24h34v-25h48v40h72v-30h59V85h34v95"/><path fill="#214f80" d="M213 180v-34h80V65l7-7 12-40 12 40 7 7v101h16v-28h18v-13h45v-18h30v73"/><circle cx="312" cy="87" r="13" fill="white"/><path d="M312 77v10l7 4" stroke="#214f80" fill="none" stroke-width="3"/></svg></a>
 <a href="chinese.html">중국어<b lang="zh-CN">中文</b><p>IM1부터 IM3까지 · 125개 대화</p><span>중국어 입장　→</span>
 <svg viewBox="0 0 440 180" aria-hidden="true"><circle cx="320" cy="96" r="74" fill="#ff966d"/><path fill="#d88264" d="M120 180v-15h102v-35h16v-23h28v33h83V68h24v70h19v-36h48v78"/><path fill="#833e37" d="M204 180v-20h61l37-57 4-100 6 100 29 60h35l10-127 15 125h39v19h-112l-22-60-26 60z"/><circle cx="306" cy="106" r="22" fill="#833e37"/><circle cx="306" cy="52" r="11" fill="#833e37"/></svg></a></nav></main><script>const params=new URLSearchParams(location.search)
 let lang=params.get('ui')||localStorage.vstUI||'ko'
 let job=params.get('role')||localStorage.vstRole||'owner'
-const pick=document.querySelector('#ui'),who=document.querySelector('#job')
+const pick=document.querySelectorAll('.switchLang button'),who=document.querySelector('#job')
 function paint(){
  const vi=lang==='vi',staff=job==='staff'
  document.documentElement.lang=vi?'vi':'ko'
@@ -17,11 +25,11 @@ function paint(){
  document.title=vi?'VST · Luyện hội thoại':'VST · 비즈니스 회화'
  document.querySelector('h1').textContent=vi?'Luyện hội thoại công sở':'비즈니스 회화 연습실'
  document.querySelector('#desc').textContent=vi?(staff?'Cùng Linh đón khách, theo dõi đơn hàng và báo cáo công việc tại VST.':'Luyện đàm phán và tiếp đón đối tác cùng giám đốc Cho tại Hà Nội.'):(staff?'하노이 VST의 린과 함께 고객 안내, 발주 확인, 업무 보고를 연습합니다.':'하노이에서 유통회사를 운영하는 조진욱 대표의 시점으로 협상과 접대를 연습합니다.')
- document.querySelector('#ul').textContent=vi?'Ngôn ngữ giải thích':'설명 언어'
+
  document.querySelector('#rl').textContent=vi?'Vai trò':'학습 시점'
  who.options[0].text=vi?'Giám đốc người Hàn':'한국인 대표'
  who.options[1].text=vi?'Nhân viên Việt Nam':'베트남 직원'
- who.value=job;pick.value=lang
+ who.value=job;pick.forEach(b=>b.setAttribute('aria-pressed',b.value===lang))
  document.querySelectorAll('nav a').forEach((a,j)=>{
   const name=vi?['Tiếng Anh','Tiếng Trung'][j]:['영어','중국어'][j]
   a.firstChild.textContent=name
@@ -31,7 +39,7 @@ function paint(){
  })
  history.replaceState(null,'',location.pathname+'?ui='+lang+'&role='+job)
 }
-pick.onchange=()=>{lang=pick.value;paint()}
+pick.forEach(b=>b.onclick=()=>{lang=b.value;paint()})
 who.onchange=()=>{job=who.value;paint()}
 paint()
 </script></html>

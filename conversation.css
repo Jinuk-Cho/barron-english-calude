@@ -40,3 +40,11 @@ main .preferences{margin:0 0 16px}
 main .identity{margin-bottom:14px}
 main #practiceTopic{max-width:100%}
 @media(max-width:410px){main .mission{padding:15px}main .themeItem{gap:6px}main .themeItem .num{flex-shrink:0}main .levelbar b{font-size:17px}}
+
+.preferences .langField{min-width:0;display:grid;gap:5px;font:600 13px/1.4 system-ui;color:#31545c}
+.preferences .switchLang{display:grid;grid-template-columns:1fr 1fr;padding:3px;background:#e1eaed;border-radius:12px;gap:3px}
+.preferences .switchLang button{cursor:pointer;min-height:44px;padding:6px;border:none;border-radius:9px;font:600 15px system-ui;color:#213d48;background:transparent;white-space:nowrap}
+.preferences .switchLang button[aria-pressed=true]{color:white;background:#173b4a}
+.preferences .switchLang button:focus-visible{outline:3px solid #d68430;outline-offset:2px}
+.preferences select{min-height:50px}
+@media(max-width:560px){.preferences{grid-template-columns:1fr;gap:12px}}
