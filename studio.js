@@ -35,7 +35,8 @@ const lng=english?0:1, locale=english?'en-US':'zh-CN'
 state.practice=state.practice||{}
 const marks=j=>state.practice[j]||[]
 function switchTo(n,step=-1){
- const q=step>=0?'?lesson='+(i+1)+'&type='+modes[mode]+'&step='+step+(step===1?'&line='+(cursor+1):''):n===2?'?talk='+(i+1)+'&type='+modes[mode]:n>2?'?tab='+n:''
+ let q=step>=0?'?lesson='+(i+1)+'&type='+modes[mode]+'&step='+step+(step===1?'&line='+(cursor+1):''):n===2?'?talk='+(i+1)+'&type='+modes[mode]:n>2?'?tab='+n:''
+ q+=(q?"&":"?")+"role="+learnerRole
  history.replaceState(null,'',location.pathname+q)
  document.querySelectorAll('.langs a').forEach(a=>a.href=a.dataset.path+q)
 }

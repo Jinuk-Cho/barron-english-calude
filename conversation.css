@@ -25,11 +25,18 @@
 @media(max-width:700px){.themeList,.words{grid-template-columns:1fr;gap:6px}.themeItem{padding:13px}.bubble{width:95%;padding:14px 16px}.consoleBar{gap:4px}.consoleBar button,.consoleBar select{padding:10px 7px;font-size:13px}.consoleBar select{max-width:75px}.sceneTitle{font-size:22px}.point .row{gap:6px}.words .cite{padding:8px}nav button{font-size:13px;padding:10px 6px;white-space:nowrap}nav{gap:0}}
 @media(max-width:370px){.consoleBar{display:grid;grid-template-columns:1fr 1fr}.consoleBar select{max-width:none}.consoleBar button,.consoleBar select{min-height:39px}.bubble button{min-height:40px}}
 
-.steps{margin:14px 0 20px}.levelbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.levelSteps{margin:14px 0 20px}.levelbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .levelbar button{display:grid;gap:4px;background:#fff;border:1px solid #ccd9db;padding:13px 3px;min-width:0;color:#234450}
 .levelbar b{font-size:19px}.levelbar span,.levelbar small{font-size:13px;color:inherit}
 .levelbar button[aria-pressed=true]{background:#145f55;color:white;border-color:#145f55}
-.steps p{font-size:15px;margin:12px 0 4px;line-height:1.6}
+.levelSteps p{font-size:15px;margin:12px 0 4px;line-height:1.6}
 .levelSummary{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .cue{line-height:1.65;margin:12px 0;font-size:18px}
 @media(max-width:410px){.levelbar span,.levelbar small{font-size:12px}.levelbar{gap:4px}}
+.preferences{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 20px}.preferences label{display:grid;gap:5px;font:600 13px/1.4 system-ui;color:#31545c;min-width:0}.preferences select{min-width:0;width:100%;background:white;color:#173948;border:1px solid #bacfd2;border-radius:11px;padding:10px 7px;font:500 15px system-ui;min-height:44px}.mission{background:#eef6ff;border-left:4px solid #417baf}.mission p{margin:6px 0 10px}.mission button{color:#184d7e}html[lang=vi] body{word-break:normal;overflow-wrap:anywhere;letter-spacing:normal}html[lang=vi] nav{flex-wrap:wrap}html[lang=vi] header{flex-wrap:wrap}html[lang=vi] .consoleBar,html[lang=vi] .filters{display:flex;flex-wrap:wrap}html[lang=vi] .consoleBar>*{flex:1 1 80px}html[lang=vi] .unit{height:auto}html[lang=vi] .levelbar span{font-size:12px}html[lang=vi] .levelbar button{padding:8px 3px}html[lang=vi] .row{flex-wrap:wrap}html[lang=vi] .themeItem span{min-width:0}html[lang=vi] button{white-space:normal}html[lang=vi] .identity{flex-wrap:wrap}html[lang=vi] input,html[lang=vi] select{max-width:100%}@media(max-width:520px){.preferences{gap:6px}.preferences select{font-size:13px}html[lang=vi] .langs a{font-size:12px;padding:6px}html[lang=vi] nav button{font-size:12px;padding:7px 5px}html[lang=vi] nav{justify-content:flex-start;gap:3px}html[lang=vi] .units{grid-template-columns:1fr}}main .steps:has(>.levelbar){display:block;width:100%}
+main .levelbar{width:100%;min-width:0}
+main .preferences label{margin:0}
+main .preferences{margin:0 0 16px}
+main .identity{margin-bottom:14px}
+main #practiceTopic{max-width:100%}
+@media(max-width:410px){main .mission{padding:15px}main .themeItem{gap:6px}main .themeItem .num{flex-shrink:0}main .levelbar b{font-size:17px}}

@@ -20,11 +20,15 @@ article{border-radius:17px;border-color:#d9e2e4}.zh{font:650 clamp(22px,3vw,32px
 @media(max-width:820px){.units{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:670px){header{justify-content:space-between}nav{order:3;width:100%;justify-content:space-between}nav button{flex:1}.identity{gap:8px;font-size:12px;margin-bottom:20px}.identity b{font-size:11px;padding:4px 7px}.units{grid-template-columns:1fr;gap:10px}.unit{padding:16px}.unit b{margin-top:7px;font-size:17px}.steps button{font-size:13px;padding:12px 2px}.brand{font-size:18px}.langs a{padding:7px 12px}main{padding-top:17px}}
 .langs a.active{background:#193b4b;color:#fff}
-</style><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="conversation.css?v=5">
+</style><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="conversation.css?v=6">
 <header><a class="brand" href="./"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#172839"/><path stroke="white" stroke-width="3" stroke-linecap="round" d="M10 18v5m7-13v20m7-16v12m7-8v5"/></svg>BARRON</a><nav></nav><div class=langs><a data-path="english.html" href="english.html" class="">영어</a><a data-path="chinese.html" href="chinese.html" class="active">중국어</a></div></header><main><div class="identity"><b>IM1 → IM2 → IM3</b><span>하노이 유통회사 대표 · 한국인</span></div><section></section><div id=status role=status></div></main>
 <script>const english=false;
+const viet=false, learnerRole=(new URLSearchParams(location.search).get('role')||localStorage.vstRole)==='staff'?'staff':'owner', employee=learnerRole==='staff'
+localStorage.vstRole=learnerRole
+localStorage.vstUI=viet?'vi':'ko'
+const progressKey='barron'+(employee?'Staff':'')
 const clips=Object.create(null);
-const $=s=>document.querySelector(s), area=$('section'),msg=t=>$('#status').textContent=t, state=JSON.parse(localStorage.barron||'{"done":[],"ratio":7,"role":0,"voice":"","pin":true,"ko":true}'),save=()=>localStorage.barron=JSON.stringify(state)
+const $=s=>document.querySelector(s), area=$('section'),msg=t=>$('#status').textContent=t, state=JSON.parse(localStorage[progressKey]||'{"done":[],"ratio":7,"role":0,"voice":"","pin":true,"ko":true}'),save=()=>localStorage[progressKey]=JSON.stringify(state)
 state.ratio=Number(localStorage.barronOrder)||state.ratio;
 const roles=['린 선생님 · 여성','샤오위 · 여성','왕 사장님 · 남성','리 매니저 · 남성','천 매니저 · 여성'],life=i=>[3,6,9,10,11].includes(i),order=()=>state.ratio==7?[0,1,2,3,4,5,6,7,8,9]:[0,3,1,6,2,9,4,10,5,11],btn=(s,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+s+'</button>'
 let i=0,d,historyAI=[],rec,session=0,voices=()=>window.speechSynthesis?.getVoices().filter(v=>/^(zh|cmn)[-_](CN|Hans([-_]CN)?)$/i.test(v.lang))||[]
@@ -50,9 +54,9 @@ function page(n,skip=false){sceneState='';if(i===12)i=0;
  n=n||1;switchTo(n)
  $('nav').innerHTML=['실전 대화','질문 연습','복습','설정','시험 대비'].map((x,j)=>btn(x,'page('+(j+1)+')',j+1===n?'on':'')).join('')
  if(!skip&&n===1)dialogueHome();if(n===5)home()
- if(n===2)chat()
+ if(n===2){if(employee)staffPractice();else chat()}if(employee&&n===5)ownerPractice()
  if(n===3)dialogReview()
-if(n===4){area.innerHTML='<h1>학습 설정</h1><article>주제 순서 · 첫 10개 비율<label><select onchange="state.ratio=+this.value;localStorage.barronOrder=this.value;save()"><option value=7>비즈니스 70% · 일상 30%</option><option value=5>비즈니스 50% · 일상 50%</option></select></label>AI 역할<label><select id=role onchange="state.role=this.selectedIndex;save()">'+roles.map(x=>'<option>'+x+'</option>').join('')+'</select></label>AI 자유 답변용 중국어 음성<label><select id=voice onchange="state.voice=this.value;save()"></select> '+btn('미리 듣기','say(course[0].main[1][lng],1,true)')+'</label><p>수업은 내장 음원으로 재생합니다. AI 답변은 역할과 별도로 기기에 설치된 음성을 선택하세요. 남녀 음성 지원은 기기마다 달라요.</p>'+['pin','ko'].map((x,j)=>'<label><input type=checkbox '+(state[x]?'checked':'')+' onchange="state.'+x+'=this.checked;save()"> '+['병음 표시','한국어 해석 표시'][j]+'</label>').join('')+'</article>';$('select').value=state.ratio;$('#role').selectedIndex=state.role;fill()}}
+if(n===4){area.innerHTML='<h1>학습 설정</h1><article>주제 순서 · 첫 10개 비율<label><select onchange="state.ratio=+this.value;localStorage.barronOrder=this.value;save()"><option value=7>비즈니스 70% · 일상 30%</option><option value=5>비즈니스 50% · 일상 50%</option></select></label>AI 역할<label><select id=role onchange="state.role=this.selectedIndex;save()">'+roles.map(x=>'<option>'+x+'</option>').join('')+'</select></label>AI 자유 답변용 중국어 음성<label><select id=voice onchange="state.voice=this.value;save()"></select> '+btn('미리 듣기','say(course[0].main[1][lng],1,true)')+'</label><p>수업은 내장 음원으로 재생합니다. AI 답변은 역할과 별도로 기기에 설치된 음성을 선택하세요. 남녀 음성 지원은 기기마다 달라요.</p>'+['pin','ko'].map((x,j)=>'<label><input type=checkbox '+(state[x]?'checked':'')+' onchange="state.'+x+'=this.checked;save()"> '+['병음 표시','한국어 해석 표시'][j]+'</label>').join('')+'</article>';$('section select').value=state.ratio;$('#role').selectedIndex=state.role;fill()}}
 function fill(){if(!$('#voice'))return;$('#voice').replaceChildren(new Option('자동 선택',''),...voices().map(v=>new Option(v.name,v.name)));$('#voice').value=state.voice}
 window.speechSynthesis?.addEventListener('voiceschanged',fill)
 async function pitchCompare(blob, dataURI) {
@@ -216,7 +220,7 @@ async function respond(){
  try{
   if(!await prepare()||id!==session)return
   note('답변을 생각하고 있어요…')
-  const messages=[{role:'system',content:sceneState==='ai'?(english?'Act as the other party. Respond to a Korean distributor in professional spoken English in one concise turn. Improvise based on this scene. Do not speak for the distributor. ':'请扮演对话中乙方，只用礼貌自然的商务中文简短回应甲方，根据具体情况灵活回答，不要替甲方说话。')+currentTheme().turns.map((r,k)=>(k%2?'B: ':'A: ')+r[lng]).join(' '):(english?'You are an OPIc interview partner for a Korean business owner in Hanoi. Ask a concise, courteous business follow-up question about the last response in natural, professional English. For a role-play, answer as the other party.':'你是口语面试官，对方是在河内经营经销公司的韩国人。请用简洁、礼貌、自然的商务中文，针对回答追问一个具体问题。角色扮演时请扮演对方。')+' '+roles[state.role]},...(sceneState==='ai'?[]:[{role:'assistant',content:textAt(0)}]),...historyAI.slice(-6),{role:'user',content:t.slice(0,650)}]
+  const messages=[{role:'system',content:sceneState==='ai'?(employee?(english?'The learner is Linh, an employee at VST. You are the customer or supplier. ':'对方是VST员工小林，请扮演客户或供应商。'):'')+(english?'Act as the other party. Respond to the VST representative in professional spoken English in one concise turn. Improvise based on this scene. Do not speak for the distributor. ':'请扮演对话中乙方，只用礼貌自然的商务中文简短回应甲方，根据具体情况灵活回答，不要替甲方说话。')+currentTheme().turns.map((r,k)=>(k%2?'B: ':'A: ')+r[lng]).join(' '):(english?'You are an OPIc interview partner for a Korean business owner in Hanoi. Ask a concise, courteous business follow-up question about the last response in natural, professional English. For a role-play, answer as the other party.':'你是口语面试官，对方是在河内经营经销公司的韩国人。请用简洁、礼貌、自然的商务中文，针对回答追问一个具体问题。角色扮演时请扮演对方。')+' '+roles[state.role]},...(sceneState==='ai'?[]:[{role:'assistant',content:textAt(0)}]),...historyAI.slice(-6),{role:'user',content:t.slice(0,650)}]
   const res=await model(messages,{max_new_tokens:54,do_sample:false,return_full_text:false,repetition_penalty:1.12})
   if(id!==session)return
   const value=res[0].generated_text;let reply=(typeof value==='string'?value:value.at(-1).content).trim()
@@ -231,11 +235,12 @@ async function respond(){
 }
 
 </script>
-<script src="curriculum.js"></script><script src="studio.js?v=2"></script><script src="themes.js?v=5"></script><script src="conversation.js?v=5"></script>
+<script src="curriculum.js"></script><script src="studio.js?v=6"></script><script src="themes.js?v=5"></script><script src="teamData.js?v=6"></script><script src="persona.js?v=6"></script><script src="conversation.js?v=6"></script>
 <script>
 const route=new URLSearchParams(location.search)
 mode=Math.max(0,modes.indexOf(route.get('type')))
 
 i=Math.max(0,Math.min(11,(Number(route.get('lesson')||route.get('talk'))||1)-1))|0
+const ownerPractice=()=>{const a=document.createElement('p');a.className='mission';a.style.padding='12px';a.textContent=L('이 섹션은 한국인 대표 시점의 OPIc 공통 교재입니다. 직원 역할극은 실전 대화에서 연습하세요.','Phần OPIc dùng giáo trình của giám đốc người Hàn. Vào Hội thoại để luyện vai nhân viên.');area.prepend(a)}
 startConversation()
 </script></html>
